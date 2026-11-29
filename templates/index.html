@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heart Disease Risk Predictor</title>
+  <style>
+    :root {
+      --navy: #17324d;
+      --blue: #2f80ed;
+      --red: #c83e4d;
+      --pale: #eef5fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--pale);
+      color: var(--navy);
+    }
+    header {
+      background: white;
+      padding: 18px 30px;
+      border-bottom: 1px solid #dce6ef;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    main {
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(23, 50, 77, 0.09);
+      padding: 30px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    .subtitle { margin: 0 0 24px; color: #667789; }
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    label { display: block; font-weight: 700; font-size: 14px; }
+    input, select {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 12px;
+      border: 1px solid #bdcbd8;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    button {
+      grid-column: 1 / -1;
+      padding: 14px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 8px;
+      background: #edf6ff;
+      border-left: 5px solid var(--blue);
+    }
+    .result.disease { background: #fff0f1; border-left-color: var(--red); }
+    .probability { font-size: 36px; font-weight: 700; margin: 6px 0; }
+    .notice {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #6b7785;
+    }
+    @media (max-width: 650px) {
+      form { grid-template-columns: 1fr; }
+      button { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>Heart Health Assessment</header>
+  <main>
+    <div class="card">
+      <h1>Heart Disease Risk Predictor</h1>
+      <p class="subtitle">Enter patient information to estimate heart-disease probability.</p>
+      <form method="post">
+        <label>Age
+          <input name="age" type="number" min="1" max="120" required value="{{ form.age }}">
+        </label>
+        <label>Sex
+          <select name="sex">
+            <option {% if form.sex == "Male" %}selected{% endif %}>Male</option>
+            <option {% if form.sex == "Female" %}selected{% endif %}>Female</option>
+          </select>
+        </label>
+        <label>Blood Pressure
+          <input name="blood_pressure" type="number" min="1" required value="{{ form.blood_pressure }}">
+        </label>
+        <label>Cholesterol
+          <input name="cholesterol" type="number" min="1" required value="{{ form.cholesterol }}">
+        </label>
+        <label>BMI
+          <input name="bmi" type="number" min="10" max="70" step="0.1" required value="{{ form.bmi }}">
+        </label>
+        <label>Smoker
+          <select name="smoker">
+            <option {% if form.smoker == "Yes" %}selected{% endif %}>Yes</option>
+            <option {% if form.smoker == "No" %}selected{% endif %}>No</option>
+          </select>
+        </label>
+        <label>Diabetes
+          <select name="diabetes">
+            <option {% if form.diabetes == "Yes" %}selected{% endif %}>Yes</option>
+            <option {% if form.diabetes == "No" %}selected{% endif %}>No</option>
+          </select>
+        </label>
+        <label>Physical Activity (0-4)
+          <input name="physical_activity" type="number" min="0" max="4" required value="{{ form.physical_activity }}">
+        </label>
+        <label>Family History
+          <select name="family_history">
+            <option {% if form.family_history == "Yes" %}selected{% endif %}>Yes</option>
+            <option {% if form.family_history == "No" %}selected{% endif %}>No</option>
+          </select>
+        </label>
+        <label>Stress Level (1-10)
+          <input name="stress_level" type="number" min="1" max="10" required value="{{ form.stress_level }}">
+        </label>
+        <button type="submit">Calculate Risk</button>
+      </form>
+
+      {% if result %}
+      <div class="result {% if result.heart_disease == 1 %}disease{% endif %}">
+        <strong>{{ result.prediction_label }}</strong>
+        <div class="probability">{{ "%.2f"|format(result.heart_disease_probability * 100) }}%</div>
+        <div>Estimated probability of heart disease</div>
+      </div>
+      {% endif %}
+      <p class="notice">Screening estimate from a synthetic dataset. It is not a medical diagnosis.</p>
+    </div>
+  </main>
+</body>
+</html>

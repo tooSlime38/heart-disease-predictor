@@ -1,0 +1,6 @@
+pandas>=2.2
+openpyxl>=3.1
+scikit-learn>=1.5
+joblib>=1.4
+Flask>=3.1
+gunicorn>=23.0
